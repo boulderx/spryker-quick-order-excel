@@ -1,0 +1,17 @@
+{
+    "name": "boulderx/spryker-quick-order-excel",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Boulderx\\SprykerQuickOrderExcel\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Lukas Brücklmeier"
+        }
+    ],
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.3"
+    }
+}
