@@ -1,16 +1,33 @@
 <?php
 
+/**
+ * This file is part of the Spryker Commerce OS.
+ * For full license information, please view the LICENSE file that was distributed with this source code.
+ */
 
-use Pyz\Yves\QuickOrderPage\QuickOrderPageFactory;
+declare(strict_types = 1);
+
+namespace BoulderX\Yves\QuickOrderPage\Plugin\QuickOrderPage;
+
 use Spryker\Yves\Kernel\AbstractPlugin;
 use SprykerShop\Yves\QuickOrderPageExtension\Dependency\Plugin\QuickOrderUploadedFileParserStrategyPluginInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * @method QuickOrderPageFactory getFactory()
+ * @method \Pyz\Yves\QuickOrderPage\QuickOrderPageFactory getFactory()
  */
 class QuickOrderExcelUploadedFileParserStrategyPlugin extends AbstractPlugin implements QuickOrderUploadedFileParserStrategyPluginInterface
 {
+    /**
+     * {@inheritDoc}
+     * - Returns true if the provided mime type matches the expected mime type.
+     *
+     * @api
+     *
+     * @param \Symfony\Component\HttpFoundation\File\UploadedFile $file
+     *
+     * @return bool
+     */
     public function isApplicable(UploadedFile $file): bool
     {
         $allowedCsvFileMimeTypes = $this->getFactory()->getModuleConfig()->getAllowedCsvFileMimeTypes();
@@ -31,7 +48,7 @@ class QuickOrderExcelUploadedFileParserStrategyPlugin extends AbstractPlugin imp
     public function parseFile(UploadedFile $file): array
     {
         return $this->getFactory()
-            ->createUploadedFileCsvTypeParser()
+            ->createUploadedFileExcelTypeParser()
             ->parse($file);
     }
 }
